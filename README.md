@@ -24,7 +24,7 @@ Aplikasi web **REST Client** berbasis **PHP Native (`cURL`)** untuk mengeksplora
 
 Aplikasi ini telah di-*hosting* dan dapat diakses langsung melalui peramban pada tautan berikut:
 
-* **Halaman Utama (Katalog Bendera):** [https://negara.site.je](https://negara.site.je)
+* **Halaman Utama (Fahrizal):** [https://negara.site.je](https://negara.site.je)
 * **Laman Filter Benua (Adit):** [https://negara.site.je/benua_Adit/](https://negara.site.je/benua_Adit/)
 * **Laman Direktori Mata Uang (Annanta):** [https://negara.site.je/mata-uang_Annanta/](https://negara.site.je/mata-uang_Annanta/)
 * **Laman Populasi & Detail Negara (Rahman):** [https://negara.site.je/detail_Rahman/](https://negara.site.je/detail_Rahman/)
