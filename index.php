@@ -266,7 +266,9 @@ require_once __DIR__ . '/includes/header.php';
             <?php foreach ($pagedList as $country):
                 $commonName   = $country['name']['common'] ?? 'Tanpa Nama';
                 $officialName = $country['name']['official'] ?? $commonName;
-                $cca3         = $country['cca3'] ?? '';
+                $cca3         = trim((string) ($country['cca3'] ?? ''));
+                $cca2         = trim((string) ($country['cca2'] ?? ''));
+                $detailCode   = $cca3 !== '' ? $cca3 : $cca2;
                 $flagUrl      = $country['flags']['svg'] ?? ($country['flags']['png'] ?? '');
                 $flagAlt      = $country['flags']['alt'] ?? ('Bendera ' . $commonName);
                 $regionLabel  = terjemahkanBenua($country['region'] ?? '');
@@ -277,7 +279,11 @@ require_once __DIR__ . '/includes/header.php';
                     ? implode(', ', array_keys($country['currencies']))
                     : 'Tidak ada';
             ?>
-                <a href="detail_Rahman/index.php?code=<?= urlencode($cca3) ?>" class="country-card">
+                <?php if ($detailCode !== ''): ?>
+                    <a href="<?= e('detail_Rahman/index.php?code=' . urlencode($detailCode)) ?>" class="country-card">
+                <?php else: ?>
+                    <div class="country-card" aria-disabled="true">
+                <?php endif; ?>
                     <div class="flag-frame">
                         <?php if ($flagUrl !== ''): ?>
                             <img src="<?= e($flagUrl) ?>" alt="<?= e($flagAlt) ?>" loading="lazy">
@@ -323,7 +329,11 @@ require_once __DIR__ . '/includes/header.php';
                             <?= svgIcon('arrow-right', 15) ?>
                         </div>
                     </div>
-                </a>
+                <?php if ($detailCode !== ''): ?>
+                    </a>
+                <?php else: ?>
+                    </div>
+                <?php endif; ?>
             <?php endforeach; ?>
         </section>
 
@@ -362,7 +372,7 @@ require_once __DIR__ . '/includes/header.php';
 
                 <?php if ($currentPage < $totalPages): ?>
                     <a href="<?= e(buildCatalogPageUrl($currentPage + 1)) ?>" class="page-link">
-                        <span>Berikutnya</span>
+                        <span>Berikutnyaa</span>
                         <?= svgIcon('arrow-right', 14) ?>
                     </a>
                 <?php endif; ?>
